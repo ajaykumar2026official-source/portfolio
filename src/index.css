@@ -62,3 +62,32 @@ a {
     transition: none;
   }
 }
+
+@media (max-width: 500px) {
+  .nav-links,
+  .nav-cta {
+    display: none !important;
+  }
+
+  .nav-toggle {
+    display: inline-flex !important;
+  }
+}
+
+@media (min-width: 501px) {
+  .nav-toggle {
+    display: none !important;
+  }
+
+  .mobile-sidebar {
+    display: none !important;
+  }
+
+  .nav-links {
+    display: flex !important;
+  }
+
+  .nav-cta {
+    display: block !important;
+  }
+}

@@ -124,7 +124,7 @@ const contactEmail = "ajaykumar2026.official@gmail.com";
 const linkedinProfile = "https://www.linkedin.com/in/ajay-choudhary-86683225b";
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all";
+  "inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:px-5 sm:text-sm";
 
 const buttonPrimary =
   `${buttonBase} bg-white/30 text-ink hover:-translate-y-0.5 hover:bg-white/50`;
@@ -133,7 +133,7 @@ const buttonGhost =
   `${buttonBase} border border-white/10 bg-white/5 text-cloud hover:-translate-y-0.5 hover:border-white/30`;
 
 const cardBase =
-  "rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 via-white/5 to-transparent p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)]";
+  "rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 via-white/5 to-transparent p-5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-6";
 
 function SectionHeading({
   eyebrow,
@@ -146,10 +146,10 @@ function SectionHeading({
 }) {
   return (
     <div className="text-center">
-      <p className="text-xs uppercase tracking-[0.4em] text-haze">
+      <p className="text-xs uppercase tracking-[0.25em] text-haze sm:tracking-[0.4em]">
         {eyebrow}
       </p>
-      <h2 className="mt-3 font-display text-3xl text-cloud md:text-4xl">
+      <h2 className="mt-3 font-display text-2xl text-cloud sm:text-3xl md:text-4xl">
         {title}
       </h2>
       <p className="mt-3 text-sm text-haze md:text-base">{description}</p>
@@ -188,7 +188,7 @@ function SocialIcon({
 
 function HeroPortrait() {
   return (
-    <div className="relative mx-auto h-[360px] w-[280px] overflow-hidden rounded-[48px] border border-white/10 bg-[#0f172a]">
+    <div className="relative mx-auto h-[300px] w-[240px] overflow-hidden rounded-[48px] border border-white/10 bg-[#0f172a] sm:h-[320px] sm:w-[260px] md:h-[360px] md:w-[280px]">
       <div className="absolute -top-12 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-tide/30 blur-3xl" />
       <img
         src={myPhoto}
@@ -196,7 +196,7 @@ function HeroPortrait() {
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.2),transparent_55%)]" />
-      <div className="absolute bottom-6 left-6 rounded-full bg-white/10 px-4 py-2 text-xs uppercase tracking-[0.3em] text-haze">
+      <div className="absolute bottom-6 left-6 rounded-full bg-white/10 px-4 py-2 text-xs uppercase tracking-[0.25em] text-haze sm:tracking-[0.3em]">
         Portfolio
       </div>
     </div>
@@ -207,6 +207,7 @@ export default function App() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [isCopied, setIsCopied] = useState(false);
   const [activeSection, setActiveSection] = useState(navLinks[0].href);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const copyTimeoutRef = useRef<number | null>(null);
 
   const handleCopyEmail = async () => {
@@ -315,9 +316,9 @@ export default function App() {
       <div className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-bloom/20 blur-[120px]" />
 
       <div className="fixed left-0 right-0 top-0 z-50">
-        <div className="mx-auto max-w-[1600px] px-6 pt-6 md:px-10">
+        <div className="mx-auto max-w-[1600px] px-4 pt-5 sm:px-6 sm:pt-6 md:px-10">
           <div className="rounded-full border border-white/10 bg-ink/70 backdrop-blur">
-            <nav className="flex flex-wrap items-center justify-between gap-6 px-4 py-3">
+            <nav className="flex items-center justify-between gap-4 px-4 py-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/5 text-sm font-semibold">
                   <img
@@ -326,11 +327,14 @@ export default function App() {
                     className="h-full w-full object-cover"
                   />
                 </span>
-                <span className="text-xs uppercase tracking-[0.3em] text-haze">
+                <span className="text-xs uppercase tracking-[0.2em] text-haze sm:tracking-[0.3em]">
                   portfolio
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-haze">
+              <div
+                id="primary-navigation"
+                className="nav-links flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-[0.7rem] text-haze sm:text-xs md:justify-start"
+              >
                 {navLinks.map((link) => {
                   const isActive = activeSection === link.href;
 
@@ -343,28 +347,126 @@ export default function App() {
                           ? "text-cloud after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:rounded-full after:bg-cloud/80"
                           : "text-haze"
                       }`}
+                      onClick={() => setIsMenuOpen(false)}
                     >
                       {link.label}
                     </a>
                   );
                 })}
               </div>
-              <a className={buttonGhost} href="#contact">
-                Let’s Talk
-              </a>
+              <div className="nav-cta">
+                <a
+                  className={`${buttonGhost} text-center`}
+                  href="#contact"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Let’s Talk
+                </a>
+              </div>
+              <button
+                type="button"
+                className="nav-toggle inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cloud transition hover:border-white/30"
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-sidebar"
+                onClick={() => setIsMenuOpen((open) => !open)}
+              >
+                <span className="sr-only">Toggle menu</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                >
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </button>
             </nav>
           </div>
         </div>
       </div>
 
-      <div className="relative mx-auto flex max-w-[1600px] flex-col gap-16 px-6 pb-24 pt-32 md:px-10">
+      <div
+        className={`mobile-sidebar fixed inset-0 z-50 ${
+          isMenuOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+        aria-hidden={!isMenuOpen}
+      >
+        <div
+          className={`absolute inset-0 bg-ink/80 backdrop-blur-sm transition-opacity ${
+            isMenuOpen ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={() => setIsMenuOpen(false)}
+        />
+        <aside
+          id="mobile-sidebar"
+          className={`absolute right-0 top-0 h-full w-72 max-w-[80vw] border-l border-white/10 bg-ink/95 p-6 transition-transform ${
+            isMenuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs uppercase tracking-[0.3em] text-haze">
+              Menu
+            </span>
+            <button
+              type="button"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cloud"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              <span className="sr-only">Close menu</span>
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+              >
+                <path d="M6 6l12 12M18 6l-12 12" />
+              </svg>
+            </button>
+          </div>
+          <div className="mt-6 flex flex-col gap-2">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href;
+
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`rounded-2xl border border-white/10 px-4 py-3 text-sm transition ${
+                    isActive
+                      ? "border-white/30 bg-white/10 text-cloud"
+                      : "bg-white/5 text-haze hover:border-white/30 hover:text-cloud"
+                  }`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </div>
+          <div className="mt-6">
+            <a
+              className={`${buttonPrimary} w-full`}
+              href="#contact"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Let’s Talk
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <div className="relative mx-auto flex max-w-[1600px] flex-col gap-16 px-4 pb-20 pt-28 sm:px-6 sm:pt-32 md:px-10 md:pb-24">
         <header id="home" className="flex scroll-mt-32 flex-col gap-14">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="flex flex-col gap-6 reveal" data-reveal>
-              <p className="text-2xl uppercase tracking-[0.4em] text-haze">
+            <div className="flex flex-col gap-6 text-center reveal lg:text-left" data-reveal>
+              <p className="text-lg uppercase tracking-[0.2em] text-haze sm:text-2xl sm:tracking-[0.4em]">
                 I am Ajay Choudhary
               </p>
-              <h1 className="font-display text-4xl leading-tight md:text-6xl">
+              <h1 className="font-display text-3xl leading-tight sm:text-4xl md:text-6xl">
                 
                
                 <span
@@ -375,11 +477,11 @@ export default function App() {
                   {roleTitles[roleIndex]}
                 </span>
               </h1>
-              <p className="max-w-xl text-sm text-haze md:text-base">
+              <p className="mx-auto max-w-xl text-sm text-haze md:text-base lg:mx-0">
                 Blending thoughtful design with clean, responsive development to
                 create websites that look great and perform flawlessly.
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
                 <a className={buttonPrimary} href="/resume.pdf">
                   Download CV
                 </a>
@@ -387,7 +489,7 @@ export default function App() {
                   View Work
                 </a>
               </div>
-              <div className="flex gap-3">
+              <div className="flex justify-center gap-3 lg:justify-start">
                 <SocialIcon
                   href={linkedinProfile}
                   label="LinkedIn"
@@ -484,7 +586,7 @@ export default function App() {
               data-reveal
               style={{ transitionDelay: "120ms" }}
             >
-              <p className="text-xs uppercase tracking-[0.4em] text-haze">
+              <p className="text-xs uppercase tracking-[0.25em] text-haze sm:tracking-[0.4em]">
                 My Approach
               </p>
               <div className="grid gap-3">
@@ -516,7 +618,7 @@ export default function App() {
                 <p className="font-display text-2xl text-cloud">
                   {stat.value}
                 </p>
-                <p className="text-xs uppercase tracking-[0.3em] text-haze">
+                <p className="text-xs uppercase tracking-[0.2em] text-haze sm:tracking-[0.3em]">
                   {stat.label}
                 </p>
               </div>
@@ -599,7 +701,7 @@ export default function App() {
             data-reveal
           >
             <div>
-              <p className="text-xs uppercase tracking-[0.4em] text-haze">
+              <p className="text-xs uppercase tracking-[0.25em] text-haze sm:tracking-[0.4em]">
                 Let’s Connect
               </p>
               <h3 className="mt-2 font-display text-2xl text-cloud">
@@ -648,14 +750,14 @@ export default function App() {
               />
               <input type="checkbox" name="botcheck" className="hidden" />
               <div className="md:col-span-2">
-                <p className="text-xs uppercase tracking-[0.4em] text-haze">
+                <p className="text-xs uppercase tracking-[0.25em] text-haze sm:tracking-[0.4em]">
                   Share Your Vision
                 </p>
                 <p className="mt-2 text-sm text-haze">
                   Tell me about your project and what you need.
                 </p>
               </div>
-              <label className="flex flex-col gap-2 text-xs uppercase tracking-[0.3em] text-haze">
+              <label className="flex flex-col gap-2 text-xs uppercase tracking-[0.2em] text-haze sm:tracking-[0.3em]">
                 Name
                 <input
                   name="name"
@@ -665,7 +767,7 @@ export default function App() {
                   className="rounded-2xl border border-white/10 bg-transparent px-4 py-3 text-sm text-cloud placeholder:text-haze focus:border-white/30 focus:outline-none"
                 />
               </label>
-              <label className="flex flex-col gap-2 text-xs uppercase tracking-[0.3em] text-haze">
+              <label className="flex flex-col gap-2 text-xs uppercase tracking-[0.2em] text-haze sm:tracking-[0.3em]">
                 Email
                 <input
                   name="email"
@@ -675,7 +777,7 @@ export default function App() {
                   className="rounded-2xl border border-white/10 bg-transparent px-4 py-3 text-sm text-cloud placeholder:text-haze focus:border-white/30 focus:outline-none"
                 />
               </label>
-              <label className="flex flex-col gap-2 text-xs uppercase tracking-[0.3em] text-haze">
+              <label className="flex flex-col gap-2 text-xs uppercase tracking-[0.2em] text-haze sm:tracking-[0.3em]">
                 Subject
                 <input
                   name="subject"
@@ -684,7 +786,7 @@ export default function App() {
                   className="rounded-2xl border border-white/10 bg-transparent px-4 py-3 text-sm text-cloud placeholder:text-haze focus:border-white/30 focus:outline-none"
                 />
               </label>
-              <label className="flex flex-col gap-2 text-xs uppercase tracking-[0.3em] text-haze">
+              <label className="flex flex-col gap-2 text-xs uppercase tracking-[0.2em] text-haze sm:tracking-[0.3em] md:col-span-2">
                 Message
                 <textarea
                   name="message"
@@ -706,7 +808,7 @@ export default function App() {
               style={{ transitionDelay: "120ms" }}
             >
               <div>
-                <p className="text-xs uppercase tracking-[0.4em] text-haze">
+                <p className="text-xs uppercase tracking-[0.25em] text-haze sm:tracking-[0.4em]">
                   Quick Contact? Scan Me!
                 </p>
                 <p className="mt-2 text-sm text-haze">
@@ -744,7 +846,7 @@ export default function App() {
                 </div>
               </div>
               <div className="space-y-2">
-                <p className="text-xs uppercase tracking-[0.3em] text-haze">
+                <p className="text-xs uppercase tracking-[0.2em] text-haze sm:tracking-[0.3em]">
                   Email me directly
                 </p>
                 <p className="text-base text-cloud">{contactEmail}</p>
