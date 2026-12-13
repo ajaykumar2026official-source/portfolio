@@ -55,7 +55,7 @@ const approach = [
 ];
 
 const stats = [
-  { value: "01+", label: "Years of Experience" },
+  { value: "02+", label: "Years of Experience" },
   { value: "15+", label: "Projects Completed" },
   { value: "05+", label: "Clients Served" },
 ];
@@ -76,7 +76,7 @@ const skills = [
   },
   {
     title: "Design Tools",
-    items: ["Figma", "Photoshop", "Illustrator", "Adobe XD", "Canva" ],
+    items: ["Figma", "Photoshop", "Adobe XD", "Canva" ],
   },
   {
     title: "Tools & Interaction",
@@ -85,7 +85,31 @@ const skills = [
 ];
 
 const projects = [
-
+  {
+    name: "Nafazo - Quick Commerce App",
+    description:
+      "Quick-commerce ecommerce mobile app with instant product cataloging, dynamic category filters, real-time cart management, and location-based delivery tracking.",
+  },
+  {
+    name: "AI Automations & Workflow Dashboard",
+    description:
+      "Enterprise-grade AI automation platform with visual workflow builders, data extraction tools, automated email and database triggers, and real-time analytics.",
+  },
+  {
+    name: "Health Management Mobile App",
+    description:
+      "Healthcare mobile interface for managing patient profiles, diagnostic reports, and secure doctor-patient communication.",
+  },
+  {
+    name: "Educational Assignment Portal",
+    description:
+      "Student-focused web platform for generating and tracking academic assignments with intuitive forms and structured data management.",
+  },
+  {
+    name: "Contactless Ordering System",
+    description:
+      "Full-stack restaurant ordering solution with real-time UI updates for seamless customer-to-vendor communication.",
+  },
   {
     name: "SaaS Landing Page",
     description:
@@ -120,11 +144,11 @@ const projects = [
 ];
 
 const roleTitles = ["Front-End Developer", "Designer", "Freelancer"];
-const contactEmail = "ajaykumar2026.official@gmail.com";
+const contactEmail = "ajaychoudhary6672@gmail.com";
 const linkedinProfile = "https://www.linkedin.com/in/ajay-choudhary-86683225b";
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:px-5 sm:text-sm";
+  "motion-button inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:px-5 sm:text-sm";
 
 const buttonPrimary =
   `${buttonBase} bg-white/30 text-ink hover:-translate-y-0.5 hover:bg-white/50`;
@@ -133,7 +157,7 @@ const buttonGhost =
   `${buttonBase} border border-white/10 bg-white/5 text-cloud hover:-translate-y-0.5 hover:border-white/30`;
 
 const cardBase =
-  "rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 via-white/5 to-transparent p-5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-6";
+  "animated-card rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 via-white/5 to-transparent p-5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-6";
 
 function SectionHeading({
   eyebrow,
@@ -168,7 +192,7 @@ function SocialIcon({
 }) {
   return (
     <a
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cloud transition hover:-translate-y-0.5 hover:border-white/30"
+      className="social-icon flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cloud transition hover:-translate-y-0.5 hover:border-white/30"
       href={href}
       aria-label={label}
       target="_blank"
@@ -208,6 +232,7 @@ export default function App() {
   const [isCopied, setIsCopied] = useState(false);
   const [activeSection, setActiveSection] = useState(navLinks[0].href);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const copyTimeoutRef = useRef<number | null>(null);
 
   const handleCopyEmail = async () => {
@@ -282,7 +307,7 @@ export default function App() {
     revealElements.forEach((element) => observer.observe(element));
 
     return () => observer.disconnect();
-  }, []);
+  }, [showAllProjects]);
 
   useEffect(() => {
     const sections = navLinks
@@ -310,14 +335,14 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-ink text-cloud">
-      <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-tide/20 blur-[120px]" />
-      <div className="pointer-events-none absolute top-1/2 -left-24 h-72 w-72 rounded-full bg-ember/20 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-bloom/20 blur-[120px]" />
+    <div className="page-shell relative min-h-screen overflow-hidden bg-ink text-cloud">
+      <div className="ambient-orb ambient-orb-one pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-tide/20 blur-[120px]" />
+      <div className="ambient-orb ambient-orb-two pointer-events-none absolute top-1/2 -left-24 h-72 w-72 rounded-full bg-ember/20 blur-[120px]" />
+      <div className="ambient-orb ambient-orb-three pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-bloom/20 blur-[120px]" />
 
       <div className="fixed left-0 right-0 top-0 z-50">
         <div className="mx-auto max-w-[1600px] px-4 pt-5 sm:px-6 sm:pt-6 md:px-10">
-          <div className="rounded-full border border-white/10 bg-ink/70 backdrop-blur">
+          <div className="site-nav rounded-full border border-white/10 bg-ink/70 backdrop-blur">
             <nav className="flex items-center justify-between gap-4 px-4 py-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/5 text-sm font-semibold">
@@ -462,7 +487,7 @@ export default function App() {
       <div className="relative mx-auto flex max-w-[1600px] flex-col gap-16 px-4 pb-20 pt-28 sm:px-6 sm:pt-32 md:px-10 md:pb-24">
         <header id="home" className="flex scroll-mt-32 flex-col gap-14">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="flex flex-col gap-6 text-center reveal lg:text-left" data-reveal>
+            <div className="hero-copy flex flex-col gap-6 text-center reveal lg:text-left" data-reveal>
               <p className="text-lg uppercase tracking-[0.2em] text-haze sm:text-2xl sm:tracking-[0.4em]">
                 I am Ajay Choudhary
               </p>
@@ -471,7 +496,7 @@ export default function App() {
                
                 <span
                   key={roleTitles[roleIndex]}
-                  className="transition-opacity duration-300"
+                  className="role-title transition-opacity duration-300"
                   aria-live="polite"
                 >
                   {roleTitles[roleIndex]}
@@ -482,7 +507,7 @@ export default function App() {
                 create websites that look great and perform flawlessly.
               </p>
               <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
-                <a className={buttonPrimary} href="/resume.pdf">
+                <a className={buttonPrimary} href="/Ajay_11_Resume.pdf">
                   Download CV
                 </a>
                 <a className={buttonGhost} href="#projects">
@@ -508,7 +533,7 @@ export default function App() {
               </div>
             </div>
             <div
-              className="flex justify-center lg:justify-end reveal"
+              className="hero-portrait-wrap flex justify-center lg:justify-end reveal"
               data-reveal
               style={{ transitionDelay: "120ms" }}
             >
@@ -669,7 +694,7 @@ export default function App() {
             />
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, index) => (
+            {projects.slice(0, showAllProjects ? projects.length : 6).map((project, index) => (
               <article
                 key={project.name}
                 className={`${cardBase} reveal`}
@@ -682,17 +707,20 @@ export default function App() {
                 <p className="mt-3 text-sm text-haze">
                   {project.description}
                 </p>
-                <div className="mt-5 flex gap-2">
-                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-haze">
-                    Case Study
-                  </span>
-                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-haze">
-                    Live Preview
-                  </span>
-                </div>
               </article>
             ))}
           </div>
+          {projects.length > 6 && (
+            <div className="flex justify-center">
+              <button
+                type="button"
+                className={buttonPrimary}
+                onClick={() => setShowAllProjects((showAll) => !showAll)}
+              >
+                {showAllProjects ? "Show Less" : "View More"}
+              </button>
+            </div>
+          )}
         </section>
 
         <section id="contact" className="scroll-mt-32 space-y-6">
@@ -715,7 +743,7 @@ export default function App() {
               <a className={buttonPrimary} href={`mailto:${contactEmail}`}>
                 Email Me
               </a>
-              <a className={buttonGhost} href="/resume.pdf">
+              <a className={buttonGhost} href="/Ajay_11_Resume.pdf">
                 Resume
               </a>
             </div>
